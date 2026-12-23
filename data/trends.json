@@ -1,0 +1,46 @@
+{
+  "updatedAt": "2026-12-23",
+  "source": "StyleSpin Editorial Trend Desk",
+  "trends": [
+    {
+      "id": "soft-heritage-fusion",
+      "title": "Heritage meets everyday denim",
+      "season": "All Seasons",
+      "keywords": ["fusion", "embroidered", "kurta", "denim", "sneakers", "handloom"],
+      "palettes": ["Marigold + Indigo", "Ivory + Sage", "Terracotta + Ecru"],
+      "summary": "Pair crafted ethnic tops or kurtas with relaxed denim jackets and clean low-top sneakers."
+    },
+    {
+      "id": "crisp-monochrome-linen",
+      "title": "Airy tonal neutrals",
+      "season": "Spring",
+      "keywords": ["linen", "ivory", "cream", "beige", "relaxed", "tailored"],
+      "palettes": ["Ivory + Sand", "White + Gum Sole", "Oatmeal + Olive"],
+      "summary": "Breathable layered neutrals grounded by warm leather accents or textured weaves."
+    },
+    {
+      "id": "sunny-accent-pop",
+      "title": "One bold color anchor",
+      "season": "Summer",
+      "keywords": ["marigold", "cobalt", "coral", "bright", "cotton", "minimal"],
+      "palettes": ["Marigold + White", "Cobalt + Cream", "Coral + Stone"],
+      "summary": "Keep outer and footwear pieces calm so a single joyful color steals the spotlight."
+    },
+    {
+      "id": "structured-soft-layers",
+      "title": "Structured outer, fluid base",
+      "season": "Autumn",
+      "keywords": ["jacket", "layering", "outerwear", "cotton", "pleated", "work"],
+      "palettes": ["Indigo + Caramel", "Charcoal + Ivory", "Olive + Navy"],
+      "summary": "Balance relaxed indoor staples with one crisp outerwear layer for shifting temperatures."
+    },
+    {
+      "id": "cozy-texture-play",
+      "title": "Tactile winter contrasts",
+      "season": "Winter",
+      "keywords": ["knit", "wool", "denim", "leather", "cozy", "layered"],
+      "palettes": ["Espresso + Cream", "Deep Navy + Rust", "Slate + Ochre"],
+      "summary": "Mix smooth cotton or silk under heavier knits, denim, or structured coats for visual depth."
+    }
+  ]
+}

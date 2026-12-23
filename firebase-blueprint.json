@@ -1,0 +1,282 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private StyleSpin user profile, inclusive style preferences, and photo-processing consent record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "stylePreferences": {
+          "type": "array",
+          "description": "Inclusive style selections (max 6)."
+        },
+        "consentGiven": {
+          "type": "boolean"
+        },
+        "consentAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "hasFullBodyPhoto": {
+          "type": "boolean"
+        },
+        "onboardingComplete": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "stylePreferences",
+        "consentGiven",
+        "hasFullBodyPhoto",
+        "onboardingComplete",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Garment": {
+      "title": "Garment",
+      "description": "A single private clothing piece belonging to a user's closet with editable AI tags and compressed studio cutout.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "enum": ["tops", "bottoms", "dresses", "ethnic", "outerwear", "shoes", "accessories"]
+        },
+        "color": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "secondaryColor": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "pattern": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "fabric": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "seasons": {
+          "type": "array",
+          "description": "Applicable seasons (1 to 4 entries)."
+        },
+        "occasions": {
+          "type": "array",
+          "description": "Suitable occasions (1 to 8 entries)."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 280000
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "safetyStatus": {
+          "type": "string",
+          "enum": ["approved"]
+        },
+        "wearCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "category",
+        "color",
+        "secondaryColor",
+        "pattern",
+        "fabric",
+        "seasons",
+        "occasions",
+        "imageUrl",
+        "notes",
+        "safetyStatus",
+        "wearCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Outfit": {
+      "title": "Outfit",
+      "description": "Saved or feedback-rated outfit combining garments strictly from the user's own closet.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "garmentIds": {
+          "type": "array",
+          "description": "References to user garments (1 to 10)."
+        },
+        "occasion": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "mood": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "stylingNote": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "trendHighlight": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "missingNotice": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "weatherLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "liked": {
+          "type": "boolean"
+        },
+        "disliked": {
+          "type": "boolean"
+        },
+        "saved": {
+          "type": "boolean"
+        },
+        "swappedCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "garmentIds",
+        "occasion",
+        "mood",
+        "stylingNote",
+        "trendHighlight",
+        "missingNotice",
+        "weatherLabel",
+        "liked",
+        "disliked",
+        "saved",
+        "swappedCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TrendItem": {
+      "title": "TrendItem",
+      "description": "Updatable seasonal fashion trend data (read-only for clients).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "season": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "keywords": {
+          "type": "array"
+        }
+      },
+      "required": ["id", "title", "season", "keywords"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated profile with PII (email) and consent metadata."
+    },
+    "/users/{userId}/garments/{garmentId}": {
+      "schema": { "$ref": "#/entities/Garment" },
+      "description": "Owner-isolated private closet items belonging to the parent user."
+    },
+    "/users/{userId}/outfits/{outfitId}": {
+      "schema": { "$ref": "#/entities/Outfit" },
+      "description": "Owner-isolated outfit records prepared for Stages 2 and 3."
+    },
+    "/trends/{trendId}": {
+      "schema": { "$ref": "#/entities/TrendItem" },
+      "description": "Publicly readable trend catalog for signed-in users; no client writes."
+    }
+  }
+}
